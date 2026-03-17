@@ -78,7 +78,6 @@ ax.set_ylim(-20, 20)
 colors = plt.cm.tab10(np.linspace(0, 1, len(df)))
 
 def shift_l(l):
-    """将经度映射到图表的 [-180, 180] 区间"""
     return l if l <= 180 else l - 360
 
 for idx, row in df.iterrows():
@@ -107,8 +106,7 @@ for idx, row in df.iterrows():
             
             rect = patches.Rectangle(
                 (x, b_min), w, height,
-                linewidth=1.5, edgecolor=color, facecolor=color,
-                alpha=0.6, label=label
+                linewidth=1.5, edgecolor=color, facecolor=color, label=label
             )
             ax.add_patch(rect)
 
