@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Scientific source record from the snrcancat catalogue.">
+    <title>Source record — snrcancat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.css">
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><a class="wordmark" href="index.html">snrcancat</a><div class="nav-links"><a href="catalog.html">Catalogue</a><a href="https://github.com/whjing/snrcancat">GitHub</a></div></nav></header>
+    <main class="container source-page">
+      <p><a class="back-link" href="catalog.html">← Back to catalogue</a></p>
+      <div id="source-error" class="error-message" hidden></div>
+      <div id="source-content" hidden>
+        <header class="source-header"><p class="eyebrow">Source record</p><h1 id="source-name">—</h1><p id="source-aliases" class="aliases"></p></header>
+        <section class="detail-section"><h2>General information</h2><dl id="general-information" class="metadata-grid"></dl></section>
+        <section class="detail-section"><h2>Adopted classification</h2><div id="adopted-classification" class="adopted-card"></div><p class="section-note">The adopted classification is a curated selection. Publication records below are preserved independently.</p></section>
+        <section class="detail-section"><h2>Classification history</h2><div class="table-wrap"><table><thead><tr><th>Status</th><th>Morphology</th><th>Original classification</th><th>Publication</th><th>Date</th><th>Notes</th></tr></thead><tbody id="classifications-body"></tbody></table></div></section>
+        <section class="detail-section"><h2>Physical measurements</h2><p class="section-note">Spectral indices use the documented convention <em>S<sub>ν</sub> ∝ ν<sup>α</sup></em> only where that convention is known.</p><div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Value</th><th>Component</th><th>Frequency</th><th>Method</th><th>Publication</th></tr></thead><tbody id="measurements-body"></tbody></table></div></section>
+        <section class="detail-section"><h2>Multi-wavelength evidence</h2><div id="evidence-groups" class="evidence-groups"></div></section>
+        <section class="detail-section"><h2>Observations</h2><div class="table-wrap"><table><thead><tr><th>Telescope</th><th>Instrument / survey</th><th>Frequency</th><th>Resolution</th><th>Publication</th><th>Data</th></tr></thead><tbody id="observations-body"></tbody></table></div></section>
+        <section class="detail-section"><h2>Sky viewer</h2><p class="section-note">Interactive imagery is supplied by Aladin Lite and its external survey services. Availability varies by position and survey.</p><div id="aladin" class="aladin-viewer" aria-label="Interactive astronomical sky viewer"></div><p id="aladin-fallback" class="section-note" hidden>The sky viewer could not be loaded. The source position remains available in the general information above.</p></section>
+        <section class="detail-section"><h2>References</h2><ul id="references-list" class="references-list"></ul></section>
+      </div>
+    </main>
+    <footer class="site-footer container">snrcancat preserves provenance; displayed values remain linked to their supporting publication.</footer>
+    <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js"></script>
+    <script type="module" src="js/source.js"></script>
+  </body>
+</html>

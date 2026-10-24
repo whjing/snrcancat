@@ -1,0 +1,2 @@
+evidence_id,source_id,waveband,evidence_type,result,reference_id,observation_id,notes
+EVDTEST001,SNRTEST001,radio,shell_morphology,inconclusive,REFTEST001,OBSTEST001,Synthetic fixture only

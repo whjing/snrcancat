@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A literature-based catalogue of Galactic supernova remnants and candidates.">
+    <title>snrcancat — Galactic Supernova Remnant Database</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="wordmark" href="index.html">snrcancat</a>
+        <div class="nav-links">
+          <a href="catalog.html">Catalogue</a>
+          <a href="https://github.com/whjing/snrcancat">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">Galactic supernova remnants</p>
+        <h1>A traceable catalogue of remnants and candidates.</h1>
+        <p class="lede">snrcancat preserves reported classifications, physical measurements, and multi-wavelength evidence alongside their original bibliographic provenance.</p>
+        <form class="search-form" action="catalog.html" method="get">
+          <label class="sr-only" for="source-search">Search source names and aliases</label>
+          <input id="source-search" name="q" type="search" placeholder="Search source name or alias" autocomplete="off">
+          <button type="submit">Search catalogue</button>
+        </form>
+        <p class="hint">Search includes published aliases. Scientific interpretation remains traceable to cited sources.</p>
+      </section>
+
+      <section class="metrics container" aria-label="Catalogue summary">
+        <div class="metric"><span id="source-count" class="metric-value">—</span><span>sources</span></div>
+        <div class="metric"><span id="candidate-count" class="metric-value">—</span><span>candidates</span></div>
+        <div class="metric"><span id="database-version" class="metric-value">—</span><span>database version</span></div>
+      </section>
+
+      <section class="container content-card split">
+        <div>
+          <p class="eyebrow">Data principles</p>
+          <h2>Evidence is not interpretation.</h2>
+          <p>Reported detections, classifications, and measurements are represented separately so that conflicting literature remains visible rather than being silently overwritten.</p>
+        </div>
+        <div class="action-list">
+          <a href="catalog.html">Browse the catalogue <span aria-hidden="true">→</span></a>
+          <a href="https://github.com/whjing/snrcancat/tree/main/docs">Read the documentation <span aria-hidden="true">→</span></a>
+          <a href="https://github.com/whjing/snrcancat/blob/main/CITATION.cff">Citation information <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">snrcancat is a version-controlled scientific data project. <a href="https://github.com/whjing/snrcancat">View source and contribute</a>.</footer>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

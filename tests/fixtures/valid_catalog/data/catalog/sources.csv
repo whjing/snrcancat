@@ -1,0 +1,2 @@
+source_id,primary_name,host_galaxy,ra_deg,dec_deg,glon_deg,glat_deg,major_arcmin,minor_arcmin,position_ref_id,size_ref_id
+SNRTEST001,Synthetic Remnant A,Test Galaxy,0,0,96.3372833697,-60.1885519469,12,8,REFTEST001,REFTEST001

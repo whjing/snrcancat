@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search the snrcancat Galactic supernova remnant catalogue.">
+    <title>Catalogue — snrcancat</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="wordmark" href="index.html">snrcancat</a>
+        <div class="nav-links"><a aria-current="page" href="catalog.html">Catalogue</a><a href="https://github.com/whjing/snrcancat">GitHub</a></div>
+      </nav>
+    </header>
+    <main class="container catalogue-page">
+      <div class="page-intro">
+        <p class="eyebrow">Catalogue</p>
+        <h1>Explore sources</h1>
+        <p>Filter published, curated classification fields. A blank value means no explicit adopted value has been selected.</p>
+      </div>
+      <section class="filters" aria-label="Catalogue filters">
+        <div class="filter search-filter">
+          <label for="catalogue-search">Search names and aliases</label>
+          <input id="catalogue-search" type="search" placeholder="e.g. G123.4−5.6" autocomplete="off">
+        </div>
+        <div class="filter">
+          <label for="status-filter">Identification status</label>
+          <select id="status-filter"><option value="">All statuses</option></select>
+        </div>
+        <div class="filter">
+          <label for="morphology-filter">Morphology</label>
+          <select id="morphology-filter"><option value="">All morphologies</option></select>
+        </div>
+        <div class="filter actions">
+          <button id="reset-filters" class="button-secondary" type="button">Reset filters</button>
+          <button id="export-csv" class="button-secondary" type="button">Export filtered CSV</button>
+        </div>
+      </section>
+      <p id="catalogue-summary" class="catalogue-summary" aria-live="polite">Loading catalogue…</p>
+      <div class="table-wrap" tabindex="0">
+        <table id="catalogue-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="sort-button" data-sort="primary_name" type="button">Source name</button></th>
+              <th scope="col">Identification status</th>
+              <th scope="col">Morphology</th>
+              <th scope="col"><button class="sort-button" data-sort="glon_deg" type="button">Galactic longitude</button></th>
+              <th scope="col">Galactic latitude</th>
+              <th scope="col"><button class="sort-button" data-sort="major_arcmin" type="button">Angular size</button></th>
+            </tr>
+          </thead>
+          <tbody id="catalogue-body"></tbody>
+        </table>
+      </div>
+      <p id="catalogue-error" class="error-message" hidden></p>
+    </main>
+    <footer class="site-footer container">Catalogue values are generated from version-controlled CSV tables. <a href="https://github.com/whjing/snrcancat">Learn more</a>.</footer>
+    <script type="module" src="js/catalog.js"></script>
+  </body>
+</html>

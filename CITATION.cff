@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use snrcancat, please cite the software project."
+title: "snrcancat: Galactic Supernova Remnant Database"
+type: software
+version: 0.1.0
+authors:
+  - name: "snrcancat contributors"
+date-released: 2026-10-24
+abstract: "A literature-based, provenance-preserving catalogue framework for Galactic supernova remnants and candidates."
+

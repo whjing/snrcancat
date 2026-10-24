@@ -1,0 +1,1 @@
+measurement_id,source_id,quantity,value,error_low,error_high,unit,component,frequency_min_mhz,frequency_max_mhz,limit_type,method,observation_id,reference_id,notes

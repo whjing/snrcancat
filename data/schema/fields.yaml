@@ -1,0 +1,111 @@
+schema_version: "0.1.0"
+null_policy:
+  csv_representation: "empty field"
+  rule: "Empty fields are null only when the field is optional; strings containing NaN or infinity are invalid numeric values."
+coordinate_policy:
+  frame: ICRS
+  galactic_frame: Galactic
+  tolerance_arcsec: 1.0
+  consistency_check: "ICRS and Galactic positions must agree within tolerance_arcsec, computed with Astropy."
+tables:
+  sources:
+    file: data/catalog/sources.csv
+    primary_key: source_id
+    required: [source_id, primary_name, host_galaxy, ra_deg, dec_deg, glon_deg, glat_deg, position_ref_id]
+    fields:
+      source_id: {type: string, description: Stable internal identifier}
+      primary_name: {type: string, description: Preferred display name}
+      host_galaxy: {type: string, description: Host galaxy; not limited to the Milky Way}
+      ra_deg: {type: float, range: ">=0, <360"}
+      dec_deg: {type: float, range: ">=-90, <=90"}
+      glon_deg: {type: float, range: ">=0, <360"}
+      glat_deg: {type: float, range: ">=-90, <=90"}
+      major_arcmin: {type: float, nullable: true, constraint: positive}
+      minor_arcmin: {type: float, nullable: true, constraint: positive}
+      position_ref_id: {type: string, foreign_key: references.reference_id}
+      size_ref_id: {type: string, nullable: true, foreign_key: references.reference_id}
+  aliases:
+    file: data/catalog/aliases.csv
+    required: [source_id, alias, reference_id]
+    fields:
+      source_id: {type: string, foreign_key: sources.source_id}
+      alias: {type: string}
+      reference_id: {type: string, foreign_key: references.reference_id}
+    unique_together: [source_id, alias]
+  classifications:
+    file: data/catalog/classifications.csv
+    primary_key: classification_id
+    required: [classification_id, source_id, status, morphology, reference_id]
+    fields:
+      classification_id: {type: string}
+      source_id: {type: string, foreign_key: sources.source_id}
+      status: {type: enum, values: [confirmed, probable, possible, disputed, rejected, unknown]}
+      morphology: {type: enum, values: [shell, filled_center, composite, unknown]}
+      original_classification: {type: string, nullable: true}
+      reference_id: {type: string, foreign_key: references.reference_id}
+      classification_date: {type: date, nullable: true, note: "Never infer from publication year."}
+      notes: {type: string, nullable: true}
+  measurements:
+    file: data/catalog/measurements.csv
+    primary_key: measurement_id
+    required: [measurement_id, source_id, quantity, value, unit, reference_id]
+    fields:
+      measurement_id: {type: string}
+      source_id: {type: string, foreign_key: sources.source_id}
+      quantity: {type: enum, values: [flux_density, spectral_index, rotation_measure, distance, age, polarization_fraction, angular_size]}
+      value: {type: float}
+      error_low: {type: float, nullable: true}
+      error_high: {type: float, nullable: true}
+      unit: {type: string, supported_units: "Defined by quantity in validator implementation."}
+      component: {type: enum, values: [whole, shell, pwn, filament, other], nullable: true, extensible: true}
+      frequency_min_mhz: {type: float, nullable: true}
+      frequency_max_mhz: {type: float, nullable: true}
+      limit_type: {type: string, nullable: true, note: "Use for upper limits; do not encode a limit as a detection."}
+      method: {type: string, nullable: true}
+      observation_id: {type: string, nullable: true, foreign_key: observations.observation_id}
+      reference_id: {type: string, foreign_key: references.reference_id}
+      notes: {type: string, nullable: true}
+    rules: ["flux_density requires frequency_min_mhz or frequency_max_mhz", "spectral_index convention is S_nu ∝ nu^alpha; preserve original convention in notes"]
+  evidence:
+    file: data/catalog/evidence.csv
+    primary_key: evidence_id
+    required: [evidence_id, source_id, waveband, evidence_type, result, reference_id]
+    fields:
+      evidence_id: {type: string}
+      source_id: {type: string, foreign_key: sources.source_id}
+      waveband: {type: enum, values: [radio, infrared, optical, ultraviolet, xray, gamma]}
+      evidence_type: {type: enum, values: [shell_morphology, nonthermal_spectrum, polarization, depolarization, optical_filaments, shock_emission, xray_counterpart, gamma_counterpart]}
+      result: {type: enum, values: [detected, not_detected, inconclusive, not_assessed]}
+      reference_id: {type: string, foreign_key: references.reference_id}
+      observation_id: {type: string, nullable: true, foreign_key: observations.observation_id}
+      notes: {type: string, nullable: true}
+  observations:
+    file: data/catalog/observations.csv
+    primary_key: observation_id
+    required: [observation_id, source_id, telescope, reference_id]
+    fields:
+      observation_id: {type: string}
+      source_id: {type: string, foreign_key: sources.source_id}
+      telescope: {type: string}
+      instrument: {type: string, nullable: true}
+      survey: {type: string, nullable: true}
+      frequency_mhz: {type: float, nullable: true}
+      resolution_arcsec: {type: float, nullable: true}
+      reference_id: {type: string, foreign_key: references.reference_id}
+      data_url: {type: url, nullable: true}
+      notes: {type: string, nullable: true}
+  references:
+    file: data/catalog/references.csv
+    primary_key: reference_id
+    required: [reference_id]
+    fields:
+      reference_id: {type: string}
+      bibcode: {type: string, nullable: true, format: ADS bibcode without URL prefix}
+      doi: {type: string, nullable: true, format: normalized DOI without resolver prefix}
+      arxiv_id: {type: string, nullable: true}
+      title: {type: string, nullable: true, note: "Do not invent metadata."}
+      authors: {type: string, nullable: true, note: "Do not invent metadata."}
+      year: {type: integer, nullable: true}
+      url: {type: url, nullable: true}
+    rules: ["At least one of bibcode, doi, arxiv_id, or url is required for populated reference records.", "DOI and bibcode must be unique when present."]
+

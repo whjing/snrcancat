@@ -1,0 +1,2 @@
+observation_id,source_id,telescope,instrument,survey,frequency_mhz,resolution_arcsec,reference_id,data_url,notes
+OBSTEST001,SNRTEST001,Synthetic Array,,,1400,30,REFTEST001,https://example.org/synthetic-data,Synthetic fixture only

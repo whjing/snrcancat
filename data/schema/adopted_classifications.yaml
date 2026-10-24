@@ -1,0 +1,4 @@
+# Select an adopted classification explicitly; never infer it from publication date.
+# Map source_id to a classifications.classification_id. The production catalogue
+# is intentionally empty at this stage, so no selection is present.
+adopted_classifications: {}

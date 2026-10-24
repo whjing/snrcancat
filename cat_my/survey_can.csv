@@ -4,7 +4,7 @@ Mantovanini2025,10.1017/pasa.2025.1,2025,GLEAM,MWA,200,30,"(285, 70, -16, 16)",,
 Tsalapatas2024,10.1051/0004-6361/202450492,2024,LoTSS,LOFAR,144,48,"(39, 66, -2.5, 2.5) ,(145, 150, -3, 3)",,nan,14,24,6,4,nan,38,
 Ball2025,10.3847/1538-4357/addc63,2025,EMU/POSSUM,ASKAP,943,288,"(277.5, 311.7, -5.4, 5.4) ,(315.5, 323, -4.5, 1.5)",,6,37,46,8,nan,7,,pol
 Anderson2025,10.1051/0004-6361/202451038,2025,SMGPS,MeerKAT,1293,672,"(251, 358, -1.5, 1.5) , (2, 61, -1.5, 1.5)",,nan,237,130,nan,nan,nan,nan,"MIR,cds"
-Anderson2017,10.1051/0004-6361/201731019,2017,THOR|VGPS,VLA,1400,?,"( 17.5,67.4, -1.25, 1.25)",,nan,76,nan,nan,nan,nan,nan,"six known SNRs are confused with H ii regions, and that a further 17 SNR candidates from B06 and H06 are confused with H ii regions."
+Anderson2017,10.1051/0004-6361/201731019,2017,THOR|VGPS,VLA,1400,?,"(67.4, 17.5, -1.25, 1.25)",,nan,76,nan,nan,nan,nan,nan,"six known SNRs are confused with H ii regions, and that a further 17 SNR candidates from B06 and H06 are confused with H ii regions."
 Dokara2023,10.1051/0004-6361/202245339,2023,GLOSTAR-com,VLA+Eff,6000,4000,"(28, 36, -1, 1)",,nan,nan,35,3,8,nan,nan,spectral
 Dokara2021,10.1051/0004-6361/202039873,2021,GLOSTAR,VLA,6000,4000,"(358, 60, -1, 1)",,nan,77,80,,,,,9 polarized
 Ball2023,10.1093/mnras/stad1953,2023,EMU/POSSUM-pilot,ASKAP,933,288,"(323,330,-4,2)",,nan,13,7,nan,nan,1,21,

@@ -1,0 +1,3 @@
+# This mapping is fictional and exists solely for build-pipeline tests.
+adopted_classifications:
+  SNRTEST001: CLSTEST001
